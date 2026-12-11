@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { formatDate, formatIDR } from "@/lib/format";
 import { loadTrips } from "@/lib/data/trips";
-import type { BookingRecord } from "@/lib/domain/booking";
+import { BookingService } from "@/lib/domain/booking";
 
-/** /booking/success?code=NOT-XXXX — shows one booking via GET /api/bookings?code=. */
+/**
+ * /booking/success?code=NOT-XXXX — shows one booking.
+ * Reads the booking straight from BookingService on the server instead of
+ * fetching the API over HTTP: no absolute URL, so the page works on any
+ * host (localhost, LAN IP, or production domain) and any protocol.
+ */
 export const dynamic = "force-dynamic";
 
 export default async function BookingSuccessPage({
@@ -16,15 +20,9 @@ export default async function BookingSuccessPage({
   const { code } = await searchParams;
   if (!code) notFound();
 
-  const host = (await headers()).get("host") ?? "localhost:3000";
-  const protocol = host.startsWith("localhost") ? "http" : "https";
-  const response = await fetch(
-    `${protocol}://${host}/api/bookings?code=${encodeURIComponent(code)}`,
-    { cache: "no-store" },
-  );
-  if (!response.ok) notFound();
-  const data = (await response.json()) as { booking: BookingRecord };
-  const booking = data.booking;
+  const found = await new BookingService().findByCode(code);
+  if (!found) notFound();
+  const booking = found.toJSON();
   const trips = await loadTrips();
   const tripName =
     trips.find((t) => t.slug === booking.tripSlug)?.name ?? booking.tripSlug;

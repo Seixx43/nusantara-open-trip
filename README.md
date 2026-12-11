@@ -32,7 +32,7 @@ src/
     page.tsx                 # /            — SSG
     trips/page.tsx           # /trips       — SSR (searchParams)
     trips/[slug]/page.tsx    # /trips/[slug] — SSG via generateStaticParams
-    bookings/page.tsx        # /bookings    — SSR, baca GET /api/bookings
+    bookings/page.tsx        # /bookings    — SSR, baca BookingService langsung
     booking/success/page.tsx # /booking/success?code=NOT-XXXX
     api/
       trips/route.ts         # GET /api/trips
@@ -131,7 +131,7 @@ tidak ada secret di repo (tidak ada API key/token di kode).
 | --- | --- |
 | App Router | Struktur `src/app/` — folder = route, `page.tsx` = UI, `route.ts` = API |
 | SSG | `/` (`force-static`) dan `/trips/[slug]` (`generateStaticParams`) — konten sama untuk semua orang, di-build sekali |
-| SSR | `/trips` (`force-dynamic` + `searchParams`) dan `/bookings` (baca API dengan `no-store`) — hasil bergantung pada request |
+| SSR | `/trips` (`force-dynamic` + `searchParams`) dan `/bookings` (baca BookingService langsung, tanpa fetch HTTP) — hasil bergantung pada request |
 | Dynamic route | `/trips/[slug]`, `/api/trips/[slug]` |
 | Route Handler (REST) | `src/app/api/*` — GET list/detail, POST create, status 201/400/404/409 |
 | Server vs Client Component | Page (server) + `BookingForm`/`TripExplorer` (`"use client"`) — interaktivitas hanya di mana dibutuhkan |
