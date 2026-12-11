@@ -201,8 +201,8 @@ export default function BookingForm({ trip }: { trip: TripInput }) {
         {submitting ? "Memproses…" : "Booking sekarang"}
       </button>
       <p className="field-hint" style={{ marginTop: "0.75rem" }}>
-        Ini demo portofolio: tidak ada pembayaran sungguhan dan tidak ada
-        penagihan kartu.
+        Pastikan kontak aktif — kode booking dikirim ke email atau nomor HP
+        yang kamu isi.
       </p>
     </form>
   );

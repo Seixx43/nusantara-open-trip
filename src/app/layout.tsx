@@ -76,13 +76,12 @@ export default function RootLayout({
         <footer className="site-footer">
           <div className="footer-inner">
             <p>
-              <strong>Nusantara Open Trip</strong> — proyek portofolio. Data
-              trip di halaman ini adalah sample data; ganti sebelum dipakai
-              untuk penjualan sungguhan.
+              <strong>Nusantara Open Trip</strong> — platform booking open
+              trip wisata Indonesia. Berangkat bareng, harga jelas.
             </p>
             <p className="footer-note">
-              Dibangun dengan Next.js App Router + TypeScript. Harga dalam
-              Rupiah, per orang, belum termasuk tiket menuju meeting point.
+              Harga dalam Rupiah, per orang, belum termasuk tiket menuju
+              meeting point.
             </p>
           </div>
         </footer>

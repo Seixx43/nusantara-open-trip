@@ -66,9 +66,8 @@ export default async function TripDetailPage({
               width={1000}
               height={700}
             />
-            <figcaption className="sample-note" style={{ margin: "0.75rem 1rem" }}>
-              Sample data — replace before launch: foto di atas adalah gambar
-              contoh, bukan foto trip yang sebenarnya.
+            <figcaption style={{ margin: "0.75rem 1rem" }}>
+              {trip.name} — {trip.province}
             </figcaption>
           </figure>
         </div>

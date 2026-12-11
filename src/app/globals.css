@@ -305,15 +305,6 @@ img {
   max-width: 65ch;
 }
 
-/* Sample-data label — structurally distinct, never a bare placeholder. */
-.sample-note {
-  font-size: 0.875rem;
-  color: var(--muted);
-  border-left: 3px solid var(--brand);
-  padding-left: 0.75rem;
-  margin: 1rem 0;
-}
-
 /* Reduced motion: everything static (P0 MO10). */
 @media (prefers-reduced-motion: reduce) {
   html {

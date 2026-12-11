@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { formatDate, formatIDR } from "@/lib/format";
+import { loadTrips } from "@/lib/data/trips";
 import type { BookingRecord } from "@/lib/domain/booking";
 
 /** /booking/success?code=NOT-XXXX — shows one booking via GET /api/bookings?code=. */
@@ -24,6 +25,9 @@ export default async function BookingSuccessPage({
   if (!response.ok) notFound();
   const data = (await response.json()) as { booking: BookingRecord };
   const booking = data.booking;
+  const trips = await loadTrips();
+  const tripName =
+    trips.find((t) => t.slug === booking.tripSlug)?.name ?? booking.tripSlug;
 
   return (
     <section className="section-narrow">
@@ -55,7 +59,7 @@ export default async function BookingSuccessPage({
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <dt>Trip</dt>
             <dd style={{ margin: 0 }}>
-              <Link href={`/trips/${booking.tripSlug}`}>{booking.tripSlug}</Link>
+              <Link href={`/trips/${booking.tripSlug}`}>{tripName}</Link>
             </dd>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between" }}>

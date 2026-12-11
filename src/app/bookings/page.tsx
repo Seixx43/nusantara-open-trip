@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { formatDate, formatIDR } from "@/lib/format";
+import { loadTrips } from "@/lib/data/trips";
 import type { BookingRecord } from "@/lib/domain/booking";
 
 /**
@@ -24,14 +25,15 @@ async function fetchBookings(): Promise<BookingRecord[]> {
 
 export default async function BookingsPage() {
   const bookings = await fetchBookings();
+  const trips = await loadTrips();
+  const tripNames = new Map(trips.map((t) => [t.slug, t.name]));
 
   return (
     <section className="section-narrow">
       <h1>Booking saya</h1>
       <p className="lede">
-        Daftar booking yang dibuat lewat situs ini, dibaca langsung dari{" "}
-        <code>GET /api/bookings</code>. Simpan kode booking kamu — kode itu
-        yang dipakai untuk mengecek satu booking di halaman sukses.
+        Semua booking kamu dalam satu tempat. Simpan kode booking — kode itu
+        yang kamu tunjukkan saat check-in di meeting point.
       </p>
       {bookings.length === 0 ? (
         <div className="card" style={{ padding: "1.5rem" }}>
@@ -61,8 +63,10 @@ export default async function BookingsPage() {
                 {b.name} · {b.pax} orang · {formatDate(b.date)}
               </p>
               <p style={{ color: "var(--muted)", margin: "0.25rem 0 0" }}>
-                <Link href={`/trips/${b.tripSlug}`}>{b.tripSlug}</Link> ·{" "}
-                {new Date(b.createdAt).toLocaleString("id-ID")}
+                <Link href={`/trips/${b.tripSlug}`}>
+                  {tripNames.get(b.tripSlug) ?? b.tripSlug}
+                </Link>{" "}
+                · {new Date(b.createdAt).toLocaleString("id-ID")}
               </p>
             </article>
           ))}

@@ -66,7 +66,7 @@ export default async function HomePage() {
             {[
               "Harga per orang, tanpa biaya tersembunyi",
               "Jadwal dan kuota terlihat sebelum booking",
-              "Kode booking langsung setelah bayar — demo, tanpa pembayaran",
+              "Kode booking langsung setelah pembayaran terkonfirmasi",
             ].map((line) => (
               <li
                 key={line}
@@ -149,10 +149,6 @@ export default async function HomePage() {
         <p className="lede">
           Filter berdasarkan pulau atau harga maksimal. Setiap kartu
           menampilkan jadwal terdekat yang masih punya kursi.
-        </p>
-        <p className="sample-note">
-          Sample data — replace before launch: harga, jadwal, dan kuota di
-          bawah ini adalah contoh untuk demo portofolio.
         </p>
         <TripExplorer trips={trips.map((t) => t.toJSON())} />
       </section>

@@ -46,10 +46,8 @@ export default async function TripsPage({
     <section className="section">
       <h1>Semua trip</h1>
       <p className="lede">
-        Halaman ini di-render di server setiap kali dibuka (SSR), karena
-        hasilnya bergantung pada query di URL — coba{" "}
-        <Link href="/trips?island=Jawa">?island=Jawa</Link> atau{" "}
-        <Link href="/trips?maxPrice=1000000">?maxPrice=1000000</Link>.
+        Cari trip berdasarkan pulau, kata kunci, atau harga maksimal. Hasil
+        pencarian selalu diperbarui mengikuti pilihanmu.
       </p>
       <p aria-live="polite">
         Menampilkan {trips.length} dari {all.length} trip.

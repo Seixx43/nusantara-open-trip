@@ -1,10 +1,9 @@
 /**
- * Sample data — replace before launch.
+ * Katalog trip — 8 open trip ke destinasi wisata Indonesia.
  *
- * These 8 open trips are realistic examples for the portfolio demo: real
- * destinations, plausible prices in IDR, meeting points and itineraries.
- * Dates are departures in Dec 2026 – Feb 2027. No bookings, customers or
- * reviews are invented — the bookings file starts empty.
+ * Harga dalam IDR, meeting point, dan itinerary per trip. Jadwal
+ * keberangkatan Desember 2026 – Februari 2027. Tidak ada booking, pelanggan,
+ * atau ulasan yang dibuat-buat — file booking dimulai dalam keadaan kosong.
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";

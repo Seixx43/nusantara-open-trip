@@ -4,9 +4,9 @@
  * A Booking is created only through Booking.create(), which validates the
  * input before an instance can exist. BookingService owns the whole booking
  * use-case: look up the trip, check the schedule quota, reserve seats and
- * persist the booking. Persistence here is a JSON file (demo only — see
- * README "Data & persistence"); the service hides that detail behind
- * list()/findByCode()/create().
+ * persist the booking. Persistence is a JSON file on the server (file-based
+ * storage for the project scope — see README "Data & persistence"); the
+ * service hides that detail behind list()/findByCode()/create().
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";

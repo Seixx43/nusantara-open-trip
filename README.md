@@ -4,14 +4,14 @@ Booking open trip wisata terkenal Indonesia — Bromo, Dieng, Labuan Bajo, Raja
 Ampat, Bali, Rinjani, Yogyakarta, dan Kawah Ijen. Satu harga per orang, jadwal
 keberangkatan jelas, kuota terlihat sebelum booking.
 
-Proyek portofolio untuk latihan assessment Software Engineer Intern ASTRNT
-(deadline assessment: 13 Desember 2026). Dibangun dengan **Next.js App Router
+Proyek UAS (tugas akhir semester) — platform booking open trip — yang
+kemudian dimasukkan ke portofolio. Dibangun dengan **Next.js App Router
 + TypeScript**, dengan OOP sebagai inti arsitektur domainnya.
 
-> **Sample data — replace before launch.** Harga, jadwal, kuota, dan foto di
-> repo ini adalah contoh untuk demo portofolio, bukan penawaran penjualan
-> sungguhan. Tidak ada testimoni, metrik, atau nama pelanggan yang dibuat-buat
-> di repo ini.
+> **Catatan data.** Harga, jadwal, kuota, dan foto di repo ini adalah data
+> katalog proyek. Untuk penjualan sungguhan, hubungkan ke inventaris dan
+> database yang sebenarnya. Tidak ada testimoni, metrik, atau nama pelanggan
+> yang dibuat-buat di repo ini.
 
 ## Menjalankan
 
@@ -49,7 +49,7 @@ src/
       booking.ts             # class Booking, BookingError, BookingService
     data/trips.ts            # katalog 8 trip + loadTrips() (terapkan booking)
     format.ts                # format IDR, tanggal id-ID, URL gambar
-data/bookings.json           # penyimpanan booking (demo — lihat di bawah)
+data/bookings.json           # penyimpanan booking (lihat di bawah)
 ```
 
 ### OOP di domain (`src/lib/domain/`)
@@ -63,7 +63,7 @@ data/bookings.json           # penyimpanan booking (demo — lihat di bawah)
 | `BookingService` | Use-case booking: cari trip → cek jadwal → cek kuota → reserve → hitung harga → simpan. Melempar `BookingError` dengan status HTTP. |
 | `BookingError` | Error dengan status (400 validasi, 404 trip/tanggal, 409 kuota penuh). |
 
-### Data & persistence (demo)
+### Data & persistence
 
 Booking disimpan di `data/bookings.json` di server. Ini **bukan** desain
 produksi — untuk produksi gunakan database (mis. Postgres + Prisma) dan jangan
@@ -96,9 +96,9 @@ Pilih trip → pilih tanggal → isi jumlah peserta → form nama & kontak → r
 harga dihitung `PriceCalculator` → `POST /api/bookings` → halaman sukses
 dengan kode booking (`NOT-XXXXXX`), rincian, dan total.
 
-## Pemetaan materi tes
+## Konsep yang diterapkan
 
-### Prioritas 1 — JavaScript & TypeScript
+### JavaScript & TypeScript
 
 | Materi | Di repo ini |
 | --- | --- |
@@ -109,7 +109,7 @@ dengan kode booking (`NOT-XXXXXX`), rincian, dan total.
 | Array methods, destructuring, spread | `filter`/`map`/`find` di `loadTrips`, `TripExplorer`, `TripsPage` |
 | Closure / pure function | `formatIDR`, `formatDate`, `tripImage` di `lib/format.ts` |
 
-### Prioritas 2 — Git
+### Git
 
 Workflow repo ini: commit kecil dan bermakna, bukan satu commit raksasa.
 
@@ -125,7 +125,7 @@ Lihat `git log --oneline` untuk riwayatnya. Aturan yang dipakai: satu commit =
 satu perubahan yang bisa dijelaskan dalam satu kalimat; commit sebelum push;
 tidak ada secret di repo (tidak ada API key/token di kode).
 
-### Prioritas 4 — Next.js App Router, SSG/SSR, HTTP/REST
+### Next.js App Router, SSG/SSR, HTTP/REST
 
 | Konsep | Di repo ini |
 | --- | --- |
