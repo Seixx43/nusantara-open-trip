@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { TripInput } from "@/lib/domain/trip";
@@ -14,7 +15,7 @@ import { formatDate, formatIDR } from "@/lib/format";
  */
 export default function BookingForm({ trip }: { trip: TripInput }) {
   const router = useRouter();
-  const available = trip.schedules.filter((s) => s.booked < s.quota);
+  const available = trip.schedules.filter((s) => (s.booked ?? 0) < s.quota);
   const [date, setDate] = useState(available[0]?.date ?? "");
   const [pax, setPax] = useState(2);
   const [name, setName] = useState("");
@@ -69,7 +70,7 @@ export default function BookingForm({ trip }: { trip: TripInput }) {
     return (
       <p>
         Semua jadwal trip ini sudah penuh. Silakan pilih trip lain dari{" "}
-        <a href="/trips">daftar trip</a>.
+        <Link href="/trips">daftar trip</Link>.
       </p>
     );
   }
@@ -93,7 +94,7 @@ export default function BookingForm({ trip }: { trip: TripInput }) {
         >
           {available.map((s) => (
             <option key={s.date} value={s.date}>
-              {formatDate(s.date)} — sisa {s.quota - s.booked} kursi
+              {formatDate(s.date)} — sisa {s.quota - (s.booked ?? 0)} kursi
             </option>
           ))}
         </select>
@@ -110,7 +111,7 @@ export default function BookingForm({ trip }: { trip: TripInput }) {
           id="booking-pax"
           type="number"
           min={1}
-          max={selected ? Math.min(10, selected.quota - selected.booked) : 10}
+          max={selected ? Math.min(10, selected.quota - (selected.booked ?? 0)) : 10}
           value={pax}
           onChange={(e) => setPax(Number(e.target.value))}
           aria-invalid={Boolean(errors.pax)}

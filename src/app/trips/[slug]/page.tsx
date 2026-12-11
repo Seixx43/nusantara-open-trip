@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { getTripCatalogue, loadTrips } from "@/lib/data/trips";
 import { formatDate, formatIDR, tripImage } from "@/lib/format";
 import BookingForm from "@/components/BookingForm";
@@ -17,10 +18,11 @@ export async function generateStaticParams() {
 export default async function TripDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   const trips = await loadTrips();
-  const trip = trips.find((t) => t.slug === params.slug);
+  const trip = trips.find((t) => t.slug === slug);
   if (!trip) notFound();
   const tripJson = trip.toJSON();
 
@@ -58,7 +60,7 @@ export default async function TripDetailPage({
             </p>
           </div>
           <figure style={{ margin: 0 }} className="card">
-            <img
+            <Image
               src={tripImage(trip.imageSeed, 1000, 700)}
               alt={`Pemandangan di ${trip.name}`}
               width={1000}

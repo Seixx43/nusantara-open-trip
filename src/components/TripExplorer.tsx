@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { TripInput } from "@/lib/domain/trip";
 import { formatDate, formatIDR, tripImage } from "@/lib/format";
 import { PinIcon, CalendarIcon, UsersIcon } from "./icons";
@@ -78,10 +79,10 @@ export default function TripExplorer({ trips }: { trips: TripInput[] }) {
         }}
       >
         {filtered.map((trip) => {
-          const next = trip.schedules.find((s) => s.booked < s.quota);
+          const next = trip.schedules.find((s) => (s.booked ?? 0) < s.quota);
           return (
             <article key={trip.slug} className="card">
-              <img
+              <Image
                 src={tripImage(trip.imageSeed, 800, 500)}
                 alt={`Pemandangan di ${trip.name}`}
                 width={800}

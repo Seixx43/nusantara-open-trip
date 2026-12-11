@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { loadTrips } from "@/lib/data/trips";
 import { formatDate, formatIDR, tripImage } from "@/lib/format";
 
@@ -18,25 +19,26 @@ export const dynamic = "force-dynamic";
 export default async function TripsPage({
   searchParams,
 }: {
-  searchParams: { island?: string; maxPrice?: string; q?: string };
+  searchParams: Promise<{ island?: string; maxPrice?: string; q?: string }>;
 }) {
+  const { island, maxPrice, q } = await searchParams;
   const all = await loadTrips();
   let trips = all;
-  if (searchParams.island) {
+  if (island) {
     trips = trips.filter(
-      (t) => t.island.toLowerCase() === searchParams.island!.toLowerCase(),
+      (t) => t.island.toLowerCase() === island.toLowerCase(),
     );
   }
-  if (searchParams.q) {
-    const q = searchParams.q.toLowerCase();
+  if (q) {
+    const needle = q.toLowerCase();
     trips = trips.filter(
       (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.province.toLowerCase().includes(q),
+        t.name.toLowerCase().includes(needle) ||
+        t.province.toLowerCase().includes(needle),
     );
   }
-  if (searchParams.maxPrice) {
-    const max = Number(searchParams.maxPrice);
+  if (maxPrice) {
+    const max = Number(maxPrice);
     if (!Number.isNaN(max)) trips = trips.filter((t) => t.basePrice <= max);
   }
 
@@ -46,8 +48,8 @@ export default async function TripsPage({
       <p className="lede">
         Halaman ini di-render di server setiap kali dibuka (SSR), karena
         hasilnya bergantung pada query di URL — coba{" "}
-        <a href="/trips?island=Jawa">?island=Jawa</a> atau{" "}
-        <a href="/trips?maxPrice=1000000">?maxPrice=1000000</a>.
+        <Link href="/trips?island=Jawa">?island=Jawa</Link> atau{" "}
+        <Link href="/trips?maxPrice=1000000">?maxPrice=1000000</Link>.
       </p>
       <p aria-live="polite">
         Menampilkan {trips.length} dari {all.length} trip.
@@ -65,7 +67,7 @@ export default async function TripsPage({
             .sort((a, b) => a.date.localeCompare(b.date))[0];
           return (
             <article key={trip.slug} className="card">
-              <img
+              <Image
                 src={tripImage(trip.imageSeed, 800, 500)}
                 alt={`Pemandangan di ${trip.name}`}
                 width={800}

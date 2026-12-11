@@ -12,7 +12,7 @@ import type { BookingRecord } from "@/lib/domain/booking";
 export const dynamic = "force-dynamic";
 
 async function fetchBookings(): Promise<BookingRecord[]> {
-  const host = headers().get("host") ?? "localhost:3000";
+  const host = (await headers()).get("host") ?? "localhost:3000";
   const protocol = host.startsWith("localhost") ? "http" : "https";
   const response = await fetch(`${protocol}://${host}/api/bookings`, {
     cache: "no-store",

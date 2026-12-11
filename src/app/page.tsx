@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { loadTrips } from "@/lib/data/trips";
 import { formatIDR, tripImage } from "@/lib/format";
 import TripExplorer from "@/components/TripExplorer";
@@ -84,11 +85,12 @@ export default async function HomePage() {
           </ul>
         </div>
         <figure style={{ margin: 0 }} className="card">
-          <img
+          <Image
             src={tripImage(featured.imageSeed, 1000, 700)}
             alt={`Pemandangan di ${featured.name}`}
             width={1000}
             height={700}
+            priority
           />
           <figcaption
             style={{

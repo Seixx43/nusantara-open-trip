@@ -10,12 +10,12 @@ export const dynamic = "force-dynamic";
 export default async function BookingSuccessPage({
   searchParams,
 }: {
-  searchParams: { code?: string };
+  searchParams: Promise<{ code?: string }>;
 }) {
-  const code = searchParams.code;
+  const { code } = await searchParams;
   if (!code) notFound();
 
-  const host = headers().get("host") ?? "localhost:3000";
+  const host = (await headers()).get("host") ?? "localhost:3000";
   const protocol = host.startsWith("localhost") ? "http" : "https";
   const response = await fetch(
     `${protocol}://${host}/api/bookings?code=${encodeURIComponent(code)}`,
